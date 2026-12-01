@@ -8,7 +8,7 @@ from .exceptions import InvalidMeasurementError
 
 
 @dataclass(eq=False)
-class Measurement:
+class Measurement:  # pylint: disable=too-many-instance-attributes  # one field per signal
     """All signals of one measurement drive, one value per time step.
 
     Every reader returns an instance of this class, no matter which file format it reads.
@@ -17,22 +17,22 @@ class Measurement:
     eq=False: comparing pandas Series with == returns a Series, not True/False.
     """
 
-    time: pd.Series            # s
-    speed: pd.Series           # km/h
-    accel_x: pd.Series         # m/s^2, longitudinal
-    accel_y: pd.Series         # m/s^2, lateral
+    time: pd.Series  # s
+    speed: pd.Series  # km/h
+    accel_x: pd.Series  # m/s^2, longitudinal
+    accel_y: pd.Series  # m/s^2, lateral
     steering_wheel_angle: pd.Series  # deg, signed
-    curvature: pd.Series       # 1/m
-    latitude: pd.Series        # deg
-    longitude: pd.Series       # deg
+    curvature: pd.Series  # 1/m
+    latitude: pd.Series  # deg
+    longitude: pd.Series  # deg
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         """Runs right after the generated __init__: all signals must have the same length."""
         lengths = {name: len(values) for name, values in vars(self).items()}
         if len(set(lengths.values())) != 1:
             raise InvalidMeasurementError(f"All signals need the same number of samples, got {lengths}")
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         # the generated repr would print every value of every signal
         return f"Measurement({self.n_samples} samples, {self.duration:.1f} s)"
 

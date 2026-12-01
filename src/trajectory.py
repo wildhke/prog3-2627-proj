@@ -6,15 +6,15 @@ saved as HTML or tested without running the app (single responsibility).
 
 import folium
 import pandas as pd
+from folium.template import Template
 
 from .exceptions import NoGpsDataError
-from folium.template import Template
 
 TILES = "OpenStreetMap"  # free tiles without API key
 TRACK_COLOR = "#0A84FF"
 START_COLOR = "#30D158"
 END_COLOR = "#FF453A"
-CAR_COLOR = "#FFB000"     # same color as the marker on the steering wheel
+CAR_COLOR = "#FFB000"  # same color as the marker on the steering wheel
 MAX_POINTS = 2000  # more points do not look better, they only slow down the browser
 
 
@@ -50,15 +50,16 @@ class LiveMarker(folium.MacroElement):
         {% endmacro %}
     """)
 
-    def __init__(self, channel: str, color: str = CAR_COLOR):
+    def __init__(self, channel: str, color: str = CAR_COLOR) -> None:
         super().__init__()
         self._name = "LiveMarker"
         self.channel = channel
         self.color = color
 
 
-def build_trajectory_map(track: pd.DataFrame, live_channel: str | None = None,
-                         max_points: int = MAX_POINTS) -> folium.Map:
+def build_trajectory_map(
+    track: pd.DataFrame, live_channel: str | None = None, max_points: int = MAX_POINTS
+) -> folium.Map:
     """Draws the GPS track (columns latitude, longitude) as a line with start and end marker.
     With `live_channel`, a marker follows the position broadcast by the replay."""
     if track.empty:
@@ -75,11 +76,13 @@ def build_trajectory_map(track: pd.DataFrame, live_channel: str | None = None,
     if live_channel is not None:
         LiveMarker(live_channel).add_to(trajectory_map)
 
-    trajectory_map.fit_bounds([track[["latitude", "longitude"]].min().tolist(),
-                               track[["latitude", "longitude"]].max().tolist()])
+    trajectory_map.fit_bounds(
+        [track[["latitude", "longitude"]].min().tolist(), track[["latitude", "longitude"]].max().tolist()]
+    )
     return trajectory_map
 
 
-def _add_marker(trajectory_map: folium.Map, location: list, label: str, color: str) -> None:
-    folium.CircleMarker(location, radius=7, color="white", weight=2, fill=True, fill_color=color,
-                        fill_opacity=1, tooltip=label).add_to(trajectory_map)
+def _add_marker(trajectory_map: folium.Map, location: list[float], label: str, color: str) -> None:
+    folium.CircleMarker(
+        location, radius=7, color="white", weight=2, fill=True, fill_color=color, fill_opacity=1, tooltip=label
+    ).add_to(trajectory_map)

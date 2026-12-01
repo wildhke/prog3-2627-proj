@@ -1,27 +1,35 @@
 """Short demo script to show how a measurement file is loaded."""
 
+from collections.abc import Iterable, Iterator
 from itertools import islice
+from pathlib import Path
+from typing import TypeVar
 
 from src import report
 from src.exceptions import MeasurementError, MissingSignalError, UnsupportedFormatError
+from src.measurement import Measurement
 from src.readers import CsvDataReader, DataReader
-from src.vehicle import Vehicle
+from src.vehicle import Sample, Vehicle
 
-file = "data/002.csv"
+T = TypeVar("T")
+
+CSV_FILE = "data/002.csv"
 
 # No if/elif per file format: the vehicle chooses the matching reader by the file suffix (polymorphism)
-vehicle = Vehicle.from_file(file)
+vehicle = Vehicle.from_file(CSV_FILE)
 
 print(report.status(vehicle))
 print(report.summary(vehicle))
 print(vehicle.data.to_dataframe().head())
 
 
-def print_sample(sample):
+def print_sample(current: Sample) -> None:
     """Prints a data snipped in a defined manner."""
-    print(f"t = {sample.time:6.2f} s | v = {sample.speed:6.1f} km/h | "
-          f"a_x = {sample.accel_x:+.3f} g | a_y = {sample.accel_y:+.3f} g | "
-          f"swa = {sample.steering_wheel_angle:+6.1f} deg")
+    print(
+        f"t = {current.time:6.2f} s | v = {current.speed:6.1f} km/h | "
+        f"a_x = {current.accel_x:+.3f} g | a_y = {current.accel_y:+.3f} g | "
+        f"swa = {current.steering_wheel_angle:+6.1f} deg"
+    )
 
 
 samples = vehicle.samples(start=4000)  # Defines the start
@@ -40,16 +48,17 @@ for sample in islice(samples, 10):  # islice takes a small chunk of 10 samples, 
 
 print("\n")
 print("The next 3 samples continue:")
-for sample in islice(samples, 3):  # generators remember its positions: the next chunk continues where the last one stopped
+# generators remember their position: the next chunk continues where the last one stopped
+for sample in islice(samples, 3):
     print_sample(sample)
 
 
 # Own generator function: splits any iterable into chunks of a given size and provide those batches.
-def chunks(iterable, size):
+def chunks(iterable: Iterable[T], size: int) -> Iterator[list[T]]:
     """Yields lists of size elements until the iterable is exhausted."""
     iterator = iter(iterable)
-    while chunk := list(islice(iterator, size)):
-        yield chunk
+    while batch := list(islice(iterator, size)):
+        yield batch
 
 
 print("\n")
@@ -68,15 +77,20 @@ print("Supported formats:", DataReader.supported_formats())
 
 class TxtDataReader(CsvDataReader):
     """A .txt file with the same content as a .csv file. Nothing else in the code has to change."""
+
     file_format = ".txt"
 
 
-print("Supported formats:", DataReader.supported_formats())   # .txt registered itself
+print("Supported formats:", DataReader.supported_formats())  # .txt registered itself
 
 try:
-    class BrokenReader(DataReader):    # forgot file_format -> programming error, fails immediately
-        def read(self, file):
-            pass
+
+    class BrokenReader(DataReader):  # forgot file_format -> programming error, fails immediately
+        """Reader without file_format."""
+
+        def read(self, file: str | Path) -> Measurement:
+            raise NotImplementedError
+
 except TypeError as error:
     print("TypeError:", error)
 
@@ -100,9 +114,9 @@ except MissingSignalError as error:
     print("MissingSignalError:", error)
 
 # 3. catch the base class: one except for every problem with the measurement
-for file in ["data/drive.xlsx", "data/002.csv"]:
+for path in ["data/drive.xlsx", "data/002.csv"]:
     try:
-        Vehicle.from_file(file)
-        print(f"{file}: loaded")
+        Vehicle.from_file(path)
+        print(f"{path}: loaded")
     except MeasurementError as error:
-        print(f"{file}: {type(error).__name__} - {error}")
+        print(f"{path}: {type(error).__name__} - {error}")
