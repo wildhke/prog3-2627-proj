@@ -24,6 +24,7 @@ class ReportBefore:
 # -----------------------------------------
 # D-conform: The report receives the abstraction from outside
 # -----------------------------------------
+
 class Report:
     def __init__(self, exporter: Exporter):
         self.exporter = exporter  # injected

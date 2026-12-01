@@ -2,7 +2,7 @@
 
 When is it useful?
 - Measurement files come from different data loggers (CSV, MAT, MF4). The
-  factory picks the matching reader from the file suffix. The rest of the
+..factory picks the matching reader from the file suffix. The rest of the
   program only asks for "a reader for this file".
 - Together with Strategy: the maneuver detection returns a name such as
   "curve" or "emergency_brake", and the factory creates the matching

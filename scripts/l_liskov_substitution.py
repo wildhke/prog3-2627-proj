@@ -30,6 +30,7 @@ for reader in [Reader(), CsvReader(), SemicolonReader()]:
 # -----------------------------------------
 # L-conform: Configure the subclass in the constructor, keep the contract/template
 # -----------------------------------------
+
 class SemicolonReader(Reader):
     def __init__(self, sep=";"):
         self.sep = sep
