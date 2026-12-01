@@ -31,6 +31,7 @@ except NotImplementedError as error:
 # -----------------------------------------
 # I-conform: Two small interfaces - each class takes only what it needs
 # -----------------------------------------
+
 class Readable(ABC):
     @abstractmethod
     def read(self): ...
