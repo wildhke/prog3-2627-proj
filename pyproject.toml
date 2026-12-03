@@ -18,15 +18,15 @@ dev = [
     "isort",
     "pylint",
     "pyright",
-    "pandas-stubs>=2.2,<3",   # type information for pandas, same major version as pandas
+    "pandas-stubs>=2.2,<3",
 ]
 
 [tool.black]
 line-length = 120
-extend-exclude = "^/(scripts|_|docs|data)/"   # check only src, main.py and demo.py
+extend-exclude = "^/(scripts|_|docs|data)/"
 
 [tool.isort]
-profile = "black"          # same style as black
+profile = "black"
 line_length = 120
 extend_skip = ["scripts", "_", "docs", "data"]
 
