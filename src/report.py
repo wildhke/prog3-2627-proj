@@ -4,13 +4,15 @@ Single responsibility: the Vehicle computes values, this module decides how they
 A new unit or another language changes only this module, never the Vehicle.
 """
 
+from .vehicle import Vehicle
 
-def status(vehicle) -> str:
+
+def status(vehicle: Vehicle) -> str:
     """Short status line, e.g. used as title of the summary table in the sidebar."""
     return f"{vehicle.n_samples} samples loaded"
 
 
-def summary(vehicle) -> dict[str, str]:
+def summary(vehicle: Vehicle) -> dict[str, str]:
     """Key figures of the measurement as label -> formatted value."""
     return {
         "Duration": f"{vehicle.duration:.1f} s",

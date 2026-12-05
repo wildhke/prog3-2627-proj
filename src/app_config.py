@@ -1,4 +1,5 @@
 """This module provides helper functions for the streamlit application."""
+
 FOOTER_TEXT = "E 308 – Programmieren 3 | D. Wild | WiSe 26/27"
 
 FOOTER_HTML = f"""

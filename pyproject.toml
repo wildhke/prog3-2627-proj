@@ -1,0 +1,46 @@
+[project]
+name = "vehicle-data-visualizer"
+version = "0.1.0"
+description = "Streamlit app to visualize vehicle measurement data"
+requires-python = ">=3.10"
+dependencies = [
+    "streamlit>=1.35,<2",
+    "folium>=0.17,<1",
+    "pandas>=2.2,<3",
+    "numpy>=1.26,<3",
+    "h5py>=3.10,<4",
+    "plotly>=5.20,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black",
+    "isort",
+    "pylint",
+    "pyright",
+    "pandas-stubs>=2.2,<3",
+]
+
+[tool.black]
+line-length = 120
+extend-exclude = "^/(scripts|_|docs|data)/"
+
+[tool.isort]
+profile = "black"
+line_length = 120
+extend_skip = ["scripts", "_", "docs", "data"]
+
+[tool.pylint.main]
+ignore = ["scripts", "_", "docs", "data"]
+
+[tool.pylint.format]
+max-line-length = 120
+
+[tool.pylint."messages control"]
+disable = [
+    "missing-function-docstring",
+]
+
+[tool.pyright]
+include = ["src", "main.py", "demo.py"]
+typeCheckingMode = "basic"

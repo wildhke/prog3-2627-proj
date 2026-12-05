@@ -8,7 +8,7 @@ class MeasurementError(Exception):
 class UnsupportedFormatError(MeasurementError):
     """There is no reader for the file format."""
 
-    def __init__(self, file_format: str, supported_formats: list[str]):
+    def __init__(self, file_format: str, supported_formats: list[str]) -> None:
         self.file_format = file_format
         self.supported_formats = supported_formats
         super().__init__(f"No reader for '{file_format}' files, supported are: {', '.join(supported_formats)}")
@@ -17,7 +17,7 @@ class UnsupportedFormatError(MeasurementError):
 class MissingSignalError(MeasurementError):
     """A signal that every measurement needs is not in the file."""
 
-    def __init__(self, signal: str):
+    def __init__(self, signal: str) -> None:
         self.signal = signal
         super().__init__(f"The signal '{signal}' is missing in the file")
 
