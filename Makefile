@@ -1,6 +1,6 @@
-SRC = src main.py demo.py
+SRC = src tests main.py demo.py
 
-.PHONY: format lint
+.PHONY: format lint test
 
 
 format:
@@ -10,3 +10,8 @@ format:
 lint:
 	pylint $(SRC)
 	pyright $(SRC)
+	pyright tests
+
+test:
+	python -m coverage run -m unittest
+	python -m coverage report

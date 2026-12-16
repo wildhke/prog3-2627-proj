@@ -19,6 +19,7 @@ dev = [
     "pylint",
     "pyright",
     "pandas-stubs>=2.2,<3",
+    "coverage",
 ]
 
 [tool.black]
@@ -44,3 +45,9 @@ disable = [
 [tool.pyright]
 include = ["src", "main.py", "demo.py"]
 typeCheckingMode = "basic"
+
+[tool.coverage.run]
+include = ["src/*", "./main.py"]   # measure only our own code, not the tests or the libraries
+
+[tool.coverage.report]
+show_missing = true              # line numbers that no test runs
